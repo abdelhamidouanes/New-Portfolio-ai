@@ -1,0 +1,8 @@
+{
+  "enabledPlugins": {
+    "frontend-design@anthropic-plugin-directory": true,
+    "website-design@anthropic-plugin-directory": true,
+    "audit-suite@anthropic-plugin-directory": true,
+    "portfolio-interview@anthropic-plugin-directory": true
+  }
+}
