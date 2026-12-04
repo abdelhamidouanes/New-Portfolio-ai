@@ -2,8 +2,12 @@
 
 import { useCallback, useRef, useState } from "react";
 import D20 from "./D20";
+import PlayerCard from "./PlayerCard";
+import VoxelMonogram from "./VoxelMonogram";
 import { profile } from "@/lib/content";
 import styles from "./Hero.module.css";
+
+export type HeroVisual = "d20" | "card" | "voxel";
 
 const fmt = (n: number) => `${n < 0 ? "−" : "+"}${Math.abs(n).toFixed(2)}`;
 
@@ -13,7 +17,12 @@ function verdict(value: number) {
   return null;
 }
 
-export default function Hero() {
+const hints: Record<Exclude<HeroVisual, "d20">, { pointer: string; touch: string }> = {
+  card: { pointer: "Clic sur la carte pour la retourner", touch: "Touchez la carte pour la retourner" },
+  voxel: { pointer: "Clic sur les blocs pour les disperser", touch: "Touchez les blocs pour les disperser" },
+};
+
+export default function Hero({ visual = "d20" }: { visual?: HeroVisual }) {
   const coordsRef = useRef<HTMLSpanElement>(null);
   const [roll, setRoll] = useState<number | null>(null);
 
@@ -24,7 +33,7 @@ export default function Hero() {
   const note = roll === null ? null : verdict(roll);
 
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
+    <section className={styles.hero} aria-labelledby="hero-title" data-visual={visual}>
       <div className={styles.frame} aria-hidden="true">
         <span />
         <span />
@@ -50,7 +59,9 @@ export default function Hero() {
         </div>
 
         <div className={styles.stage}>
-          <D20 onResult={setRoll} onPointer={onPointer} />
+          {visual === "d20" && <D20 onResult={setRoll} onPointer={onPointer} />}
+          {visual === "card" && <PlayerCard onPointer={onPointer} />}
+          {visual === "voxel" && <VoxelMonogram onPointer={onPointer} />}
         </div>
       </div>
 
@@ -59,18 +70,27 @@ export default function Hero() {
           <span ref={coordsRef} className={styles.coords} aria-hidden="true">
             x +0.00  y +0.00
           </span>
-          <p className={styles.roll}>
-            <span aria-live="polite">
-              Jet <output className={styles.value}>{roll ?? "··"}</output>
-              {note && <span className={styles.note}>{note}</span>}
-            </span>
-            <span className={styles.hint}>
-              <span className={styles.hintPointer}>
-                <kbd>R</kbd> ou clic pour relancer
+          {visual === "d20" ? (
+            <p className={styles.roll}>
+              <span aria-live="polite">
+                Jet <output className={styles.value}>{roll ?? "··"}</output>
+                {note && <span className={styles.note}>{note}</span>}
               </span>
-              <span className={styles.hintTouch}>Touchez le dé pour le relancer</span>
-            </span>
-          </p>
+              <span className={styles.hint}>
+                <span className={styles.hintPointer}>
+                  <kbd>R</kbd> ou clic pour relancer
+                </span>
+                <span className={styles.hintTouch}>Touchez le dé pour le relancer</span>
+              </span>
+            </p>
+          ) : (
+            <p className={styles.roll}>
+              <span className={styles.hint}>
+                <span className={styles.hintPointer}>{hints[visual].pointer}</span>
+                <span className={styles.hintTouch}>{hints[visual].touch}</span>
+              </span>
+            </p>
+          )}
         </div>
       </div>
     </section>

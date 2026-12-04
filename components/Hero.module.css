@@ -178,6 +178,12 @@
     max-width: min(280px, 72vw);
   }
 
+  /* The card is portrait: give it a taller stage than the square canvases. */
+  .hero[data-visual="card"] .stage {
+    aspect-ratio: 4 / 5;
+    max-width: min(300px, 76vw);
+  }
+
   .roles {
     margin-top: var(--s5);
     font-size: var(--t-lg);

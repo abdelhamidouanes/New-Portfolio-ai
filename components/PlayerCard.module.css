@@ -1,0 +1,318 @@
+.scene {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 30%;
+  --tilt: 0;
+  --sx: 0;
+  --cut: 22px;
+  --chamfer-shape: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  perspective: 1100px;
+}
+
+.shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: 56%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 16%, transparent), transparent);
+  transform: translateX(calc(-50% - var(--sx) * 28px));
+}
+
+/* Sized from the stage height so the card always fits, whatever the layout. */
+.card {
+  position: relative;
+  height: min(86%, 462px);
+  width: auto;
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+  animation: float 6s ease-in-out infinite;
+}
+
+.scene[data-active] .card {
+  animation-play-state: paused;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 -6px;
+  }
+  50% {
+    translate: 0 6px;
+  }
+}
+
+.card:focus-visible {
+  outline-offset: 8px;
+}
+
+.tilt,
+.flipper {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+
+.tilt {
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+}
+
+.flipper {
+  transition: transform 700ms var(--ease-out);
+}
+
+.flipper[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+/* Faces: the chamfered border and fill are painted by pseudo-elements so the
+   face itself keeps preserve-3d (clip-path would flatten the parallax layers). */
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  text-align: left;
+  color: var(--ink);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.face::before,
+.face::after {
+  content: "";
+  position: absolute;
+  clip-path: var(--chamfer-shape);
+}
+
+.face::before {
+  inset: 0;
+  background: var(--ink);
+}
+
+.face::after {
+  inset: 1.5px;
+  background: var(--surface);
+}
+
+.face > * {
+  position: relative;
+  z-index: 1;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateZ(18px);
+}
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--signal);
+  color: var(--on-signal);
+  font-size: 0.6875rem;
+  font-stretch: 125%;
+  font-weight: 800;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+.class {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  margin-top: 14px;
+  overflow: hidden;
+  background: var(--signal);
+  transform: translateZ(10px);
+  transform-style: preserve-3d;
+}
+
+.artLines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 9px,
+    color-mix(in srgb, var(--on-signal) 12%, transparent) 9px 10px
+  );
+}
+
+.monogram {
+  position: relative;
+  font-size: clamp(4rem, 9vw, 6.5rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--on-signal);
+  transform: translateZ(40px);
+}
+
+/* Holographic foil: a soft band that slides with the pointer. */
+.foil {
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 45%,
+    rgba(255, 214, 170, 0.45) 50%,
+    rgba(255, 255, 255, 0.3) 55%,
+    transparent 70%
+  );
+  mix-blend-mode: overlay;
+  transform: translateX(calc((var(--gx) - 50%) * 0.8));
+  opacity: calc(0.35 + var(--tilt) * 0.65);
+}
+
+.identity {
+  display: grid;
+  gap: 2px;
+  margin-top: 14px;
+  transform: translateZ(16px);
+}
+
+.name {
+  font-size: 1.125rem;
+  font-stretch: 112%;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.roles {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  transform: translateZ(12px);
+}
+
+.stat {
+  display: grid;
+  padding-top: 10px;
+}
+
+.stat + .stat {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+
+.statValue {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.statLabel {
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.glare {
+  position: absolute !important;
+  inset: 0;
+  z-index: 2 !important;
+  clip-path: var(--chamfer-shape);
+  background: radial-gradient(
+    circle at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0) 55%
+  );
+  mix-blend-mode: soft-light;
+  opacity: calc(0.25 + var(--tilt) * 0.75);
+  pointer-events: none;
+}
+
+/* Back */
+.back {
+  transform: rotateY(180deg);
+  justify-content: space-between;
+  padding: 26px 22px;
+}
+
+.backTitle {
+  font-size: 1.25rem;
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1.1;
+  transform: translateZ(14px);
+}
+
+.backList {
+  display: grid;
+  gap: 10px;
+  transform: translateZ(20px);
+}
+
+.backItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.backItem::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--signal);
+  transform: rotate(45deg);
+}
+
+.backFoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-xs);
+  color: var(--muted);
+  transform: translateZ(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
