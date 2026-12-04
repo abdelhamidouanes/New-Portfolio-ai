@@ -1,0 +1,195 @@
+.section {
+  padding-block: var(--section);
+}
+
+.select {
+  display: grid;
+  grid-template-columns: minmax(200px, 3fr) minmax(0, 8fr);
+  gap: var(--s5);
+  margin-top: var(--s7);
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 var(--s4);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font-size: var(--t-md);
+  font-weight: 500;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+.tab::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: -1px;
+  width: 3px;
+  background: var(--signal);
+  transform: scaleY(0);
+  transition: transform 200ms var(--ease-out);
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.tab[aria-selected="true"]::before {
+  transform: scaleY(1);
+}
+
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The chamfer is painted on a pseudo-element so focus rings are not clipped. */
+.panel {
+  position: relative;
+  isolation: isolate;
+  min-height: 340px;
+  padding: var(--s7);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 28px) 0,
+    100% 28px,
+    100% 100%,
+    28px 100%,
+    0 calc(100% - 28px)
+  );
+}
+
+.panelBody {
+  animation: enter 280ms var(--ease-out);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panelTitle {
+  font-size: var(--t-3xl);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.summary {
+  margin-top: var(--s5);
+  max-width: 40ch;
+  font-size: var(--t-xl);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.abilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s6);
+}
+
+.abilities li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: var(--t-sm);
+  font-weight: 500;
+}
+
+.abilities li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--signal);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 900px) {
+  .select {
+    grid-template-columns: 1fr;
+    margin-top: var(--s6);
+  }
+
+  .tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    flex: none;
+    min-height: 48px;
+    border-bottom: 0;
+    white-space: nowrap;
+  }
+
+  .tab::before {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 3px;
+    transform: scaleX(0);
+  }
+
+  .tab[aria-selected="true"] {
+    background: none;
+  }
+
+  .tab[aria-selected="true"]::before {
+    transform: scaleX(1);
+  }
+
+  .panel {
+    min-height: 0;
+    padding: var(--s6) var(--s5);
+  }
+}

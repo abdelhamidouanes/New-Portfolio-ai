@@ -1,0 +1,202 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--nav-h));
+  padding-block: var(--s7) var(--s5);
+}
+
+/* HUD corner brackets: the hero reads as a game viewport. */
+.frame {
+  position: absolute;
+  inset: var(--s4);
+  pointer-events: none;
+}
+
+.frame span {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--line);
+  border-style: solid;
+  border-width: 0;
+}
+
+.frame span:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.frame span:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.frame span:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.frame span:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: var(--s6);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--t-name);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.roles {
+  margin-top: var(--s6);
+  max-width: 34ch;
+  font-size: var(--t-xl);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.pitch {
+  margin-top: var(--s4);
+  max-width: 46ch;
+  font-size: var(--t-lg);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+.stage {
+  justify-self: end;
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 1;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  margin-top: var(--s5);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+
+.coords {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+.roll {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  margin-left: auto;
+}
+
+.value {
+  display: inline-block;
+  min-width: 2ch;
+  margin-left: var(--s2);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.note {
+  margin-left: var(--s2);
+  color: var(--signal-ink);
+  font-weight: 600;
+}
+
+.hintTouch {
+  display: none;
+}
+
+/* Touch screens and narrow layouts: no cursor readout, touch hint instead. */
+@media (hover: none), (max-width: 900px) {
+  .coords,
+  .hintPointer {
+    display: none;
+  }
+  .hintTouch {
+    display: inline;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+    padding-top: var(--s4);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--s4);
+  }
+
+  .stage {
+    order: -1;
+    justify-self: center;
+    max-width: min(280px, 72vw);
+  }
+
+  .roles {
+    margin-top: var(--s5);
+    font-size: var(--t-lg);
+  }
+
+  .pitch {
+    font-size: var(--t-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .hud {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .roll {
+    margin-left: 0;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+  }
+}

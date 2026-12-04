@@ -1,0 +1,39 @@
+.section {
+  padding-block: var(--section);
+}
+
+.locked {
+  display: grid;
+  justify-items: start;
+  gap: var(--s2);
+  margin-top: var(--s7);
+  padding: var(--s8) var(--s7);
+  border: 1px dashed var(--line);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 10px,
+    color-mix(in srgb, var(--line) 35%, transparent) 10px 11px
+  );
+}
+
+.icon {
+  margin-bottom: var(--s3);
+  color: var(--signal-ink);
+}
+
+.lockedTitle {
+  font-size: var(--t-xl);
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lockedText {
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .locked {
+    padding: var(--s7) var(--s5);
+  }
+}

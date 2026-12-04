@@ -1,0 +1,74 @@
+/* White band: the page alternates off-white (paper) and white (surface). */
+.section {
+  padding-block: var(--section);
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s8);
+  align-items: start;
+}
+
+.head {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--s7));
+}
+
+.list {
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s5);
+  padding-block: var(--s5);
+  border-bottom: 1px solid var(--line);
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  font-size: var(--t-lg);
+  font-stretch: 112%;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* Small orange diamond: a passive that is always on. */
+.name::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--signal);
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.text {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--s6);
+  }
+
+  .head {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .item {
+    grid-template-columns: 1fr;
+    gap: var(--s2);
+  }
+}
