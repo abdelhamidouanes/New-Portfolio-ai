@@ -1,0 +1,15 @@
+<title>Aperçu portfolio</title>
+<meta name="claude:search" content="Aperçu interactif d'un portfolio de développeur au style geek et minimaliste, orange sur blanc cassé. Un dé à 20 faces, une carte de joueur ou des initiales en blocs 3D suivent la souris ; un panneau permet de comparer les variantes et les teintes d'orange. Ressemble à un écran de sélection de personnage de jeu vidéo." />
+<link rel="stylesheet" href="app.css" />
+<script>
+  // Light by default, whatever the OS or viewer says; dark only if chosen on the page.
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
+  } catch (e) {
+    document.documentElement.dataset.theme = "light";
+  }
+</script>
+<div id="root">
+  <p style="padding: 24px; font: 16px system-ui, sans-serif">Chargement de l'aperçu…</p>
+</div>
+<script src="app.js"></script>
